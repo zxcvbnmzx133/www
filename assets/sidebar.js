@@ -79,9 +79,9 @@
       '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 4 个本地小工具') + '>' +
         '<span class="promo-mini" aria-hidden="true">' + icon('toolbox') + '</span>' +
         '<span class="promo-body">' +
-          '<span class="promo-kicker">本站自制 · 4 个小工具</span>' +
+          '<span class="promo-kicker">本地运行 · 4 个小工具</span>' +
           '<b>口袋工具箱</b>' +
-          '<span class="promo-desc">JSON 格式化、时间戳转换、编解码、图片压缩，纯浏览器本地运行</span>' +
+          '<span class="promo-desc">JSON、时间戳、编解码、图片压缩</span>' +
         '</span>' +
         '<span class="promo-arrow" aria-hidden="true">' + icon('arrow') + '</span>' +
       '</a>' +
