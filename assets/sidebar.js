@@ -80,15 +80,15 @@
         return linkHtml(catUrl(c.name), c.name, c.name, countOf(c.name), page === 'category' && activeCat === c.name);
       }).join('') +
       '<div class="side-sep" role="separator"></div>' +
-      linkHtml('tools.html', 'toolbox', '口袋工具', 4, page === 'tools') +
+      linkHtml('tools.html', 'toolbox', '口袋工具', 5, page === 'tools') +
     '</nav>' +
     '<div class="side-foot">' +
-      '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 4 个本地小工具') + '>' +
+      '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 5 个小工具') + '>' +
         '<span class="promo-mini" aria-hidden="true">' + icon('toolbox') + '</span>' +
         '<span class="promo-body">' +
-          '<span class="promo-kicker">本地运行 · 4 个小工具</span>' +
+          '<span class="promo-kicker">5 个小工具 · 持续更新</span>' +
           '<b>口袋工具箱</b>' +
-          '<span class="promo-desc">JSON、时间戳、编解码、图片压缩</span>' +
+          '<span class="promo-desc">新增 B 站视频转 VRChat 播放地址</span>' +
         '</span>' +
         '<span class="promo-arrow" aria-hidden="true">' + icon('arrow') + '</span>' +
       '</a>' +

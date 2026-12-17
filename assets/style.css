@@ -254,6 +254,40 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
 
+/* B 站 → VRChat 播放器 */
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg button {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer; font-family: inherit;
+  padding: 5px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; transition: background .15s, color .15s;
+}
+.seg button:hover { color: var(--text); }
+.seg button.on { background: var(--brand); color: #fff; font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#biliGo { margin-left: auto; }
+.bili-result {
+  display: flex; gap: 16px; margin-top: 14px; padding: 14px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2);
+}
+.bili-result[hidden] { display: none; }
+.bili-cover { width: 210px; flex: none; }
+.bili-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+.bili-meta { flex: 1; min-width: 0; }
+.bili-title { font-size: 15.5px; font-weight: 650; line-height: 1.5; margin-bottom: 8px; word-break: break-word; }
+.bili-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bili-tags span { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); line-height: 1.5; }
+.bili-page { margin-bottom: 6px; }
+.bili-page[hidden] { display: none; }
+.bili-copyrow { display: flex; gap: 8px; }
+.bili-copyrow .inp { flex: 1; min-width: 0; font-size: 13px; font-family: var(--mono); color: var(--brand); }
+.bili-copyrow .btn { flex: none; }
+.bili-note { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.bili-help { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+@media (max-width: 640px) {
+  .bili-result { flex-direction: column; }
+  .bili-cover { width: 100%; }
+  .bili-copyrow { flex-direction: column; }
+}
+
 /* 时间戳工具 */
 .now-card {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
