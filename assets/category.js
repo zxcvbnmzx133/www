@@ -16,14 +16,14 @@
   function catUrl(name) {
     return 'category.html?cat=' + encodeURIComponent(name);
   }
+  /* 分类页的卡片已经按子分类分组，卡片底部不再重复贴子分类标签，只留「访问网站」 */
   function cardHtml(s, color) {
     color = color || colorOf[s.c] || 'var(--muted)';
     return '<a class="card" href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer" style="--c:' + color + '" title="' + esc(s.n + ' · ' + s.d) + '">' +
       '<span class="tile" aria-hidden="true">' + esc(s.n.trim().charAt(0)) + '</span>' +
       '<div class="card-title"><h3>' + esc(s.n) + '</h3><div class="host">' + esc(hostOf(s.u)) + '</div></div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
-      '<div class="card-bottom"><span class="tag" style="--c:' + color + '">' + esc(s.s || s.c) + '</span>' +
-        '<span class="go">访问<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>' +
+      '<div class="card-bottom only-go"><span class="go">访问网站<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>' +
       '</div></a>';
   }
 

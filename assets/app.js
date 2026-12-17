@@ -38,14 +38,18 @@
     return out;
   }
 
-  function cardHtml(s) {
+  function cardHtml(s, showTag) {
     var color = colorOf[s.c] || 'var(--muted)';
+    if (showTag === undefined) showTag = true;
+    var tag = showTag
+      ? '<span class="tag" style="--c:' + color + '">' + esc(s.s || s.c) + '</span>'
+      : '';
     return '<a class="card" href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer" style="--c:' + color + '" title="' + esc(s.n + ' · ' + s.d) + '">' +
       '<span class="tile" aria-hidden="true">' + esc(s.n.trim().charAt(0)) + '</span>' +
       '<div class="card-title"><h3>' + esc(s.n) + '</h3><div class="host">' + esc(hostOf(s.u)) + '</div></div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
-      '<div class="card-bottom"><span class="tag" style="--c:' + color + '">' + esc(s.s || s.c) + '</span>' +
-        '<span class="go">访问<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>' +
+      '<div class="card-bottom' + (tag ? '' : ' only-go') + '">' + tag +
+        '<span class="go">访问<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>' +
       '</div></a>';
   }
 
@@ -77,6 +81,12 @@
     var chosen = subPick[cat.name] || '全部';
     var list = chosen === '全部' ? all : all.filter(function (s) { return (s.s || '其他') === chosen; });
     var shown = chosen === '全部' ? list.slice(0, HOME_LIMIT) : list;
+    // 选中某个子分类时，卡片上不再重复显示同一个子分类标签
+    var showTag = chosen === '全部';
+    var rest = chosen === '全部' ? all.length - shown.length : 0;
+    var moreRow = rest > 0
+      ? '<a class="more-row" href="' + catUrl(cat.name) + '">这一栏还有 ' + rest + ' 个网站，查看全部 ' + all.length + ' 个 →</a>'
+      : '';
     return '<section class="cat-section container" id="cat-' + idx + '">' +
       '<div class="cat-head">' +
         '<div class="cat-title"><span class="cat-dot" style="--c:' + cat.color + '"></span><h2>' + esc(cat.name) + '</h2>' +
@@ -84,7 +94,8 @@
         '<a class="more-link" href="' + catUrl(cat.name) + '">查看更多 →</a>' +
       '</div>' +
       subTabsHtml(cat, subs, chosen) +
-      '<div class="grid">' + shown.map(cardHtml).join('') + '</div>' +
+      '<div class="grid">' + shown.map(function (s) { return cardHtml(s, showTag); }).join('') + '</div>' +
+      moreRow +
     '</section>';
   }
 

@@ -1,9 +1,18 @@
-/* 好站口袋 · 侧边栏：根据分类数据生成导航、折叠/抽屉交互、底部卡片 */
+/* 好站口袋 · 侧边栏：根据分类数据生成导航、桌面折叠为图标栏 / 移动端抽屉、底部卡片与悬浮提示 */
 (function () {
   var cats = window.HZK_CATS || [];
   var sites = window.HZK_SITES || [];
   var mount = document.getElementById('sidebar');
   if (!mount) return;
+
+  var body = document.body;
+  var KEY = 'hzk-side-collapsed';
+  var mq = window.matchMedia('(max-width: 900px)');
+
+  /* 先恢复折叠状态，再渲染内容，避免页面初次绘制时闪一下 */
+  try {
+    if (localStorage.getItem(KEY) === '1') body.classList.add('side-collapsed');
+  } catch (e) {}
 
   var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var E = '</svg>';
@@ -18,6 +27,9 @@
     "资源素材": S + '<path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/>' + E,
     "社区资讯": S + '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-3.4A8.5 8.5 0 1 1 21 11.5z"/>' + E,
     "动漫游戏": S + '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="12" r="1"/><circle cx="18.5" cy="14" r="1"/>' + E,
+    "我的世界": S + '<path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>' + E,
+    "VRChat": S + '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="12" r="1"/><path d="M4 4.5h16"/>' + E,
+    "游戏娱乐": S + '<rect x="6" y="10" width="12" height="8" rx="4"/><path d="M9.5 13v2M8.5 14h2"/><circle cx="15" cy="14" r=".8"/><path d="M8 10l1-4h6l1 4"/>' + E,
     tools: S + '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 21H3l8.2-8.2"/><path d="M9 3l6 6"/><path d="M14.5 3.5l6 6"/>' + E,
     toolbox: S + '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>' + E,
     collapse: S + '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/>' + E,
@@ -31,24 +43,27 @@
   }
   function countOf(name) { return sites.filter(function (s) { return s.c === name; }).length; }
   function catUrl(name) { return 'category.html?cat=' + encodeURIComponent(name); }
+  function tip(text) { return ' data-tip="' + esc(text) + '"'; }
 
-  var page = document.body.getAttribute('data-page') || 'home';
+  var page = body.getAttribute('data-page') || 'home';
   var activeCat = '';
   if (page === 'category') {
     activeCat = new URLSearchParams(location.search).get('cat') || (cats[0] && cats[0].name) || '';
   }
 
-  var linkHtml = function (href, iconName, text, count, active, extra) {
-    return '<a class="side-link' + (active ? ' active' : '') + '" href="' + href + '"' + (extra || '') + '>' +
+  var linkHtml = function (href, iconName, text, count, active) {
+    var label = text + (count != null ? ' · ' + count + ' 个网站' : '');
+    return '<a class="side-link' + (active ? ' active' : '') + '" href="' + href + '"' + tip(label) +
+      (active ? ' aria-current="page"' : '') + '>' +
       icon(iconName) + '<span class="side-text">' + esc(text) + '</span>' +
       (count != null ? '<span class="side-count">' + count + '</span>' : '') + '</a>';
   };
 
   mount.innerHTML =
     '<div class="side-head">' +
-      '<a class="logo" href="index.html" aria-label="好站口袋 首页">' +
+      '<a class="logo" href="index.html" aria-label="好站口袋 首页"' + tip('好站口袋 · 回到首页') + '>' +
         '<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg></span>' +
-        '<span>好站口袋</span>' +
+        '<span class="logo-text">好站口袋</span>' +
       '</a>' +
     '</div>' +
     '<nav class="side-nav" aria-label="分类导航">' +
@@ -58,64 +73,113 @@
         return linkHtml(catUrl(c.name), c.name, c.name, countOf(c.name), page === 'category' && activeCat === c.name);
       }).join('') +
       '<div class="side-sep" role="separator"></div>' +
-      linkHtml('tools.html', 'tools', '口袋工具', 4, page === 'tools') +
+      linkHtml('tools.html', 'toolbox', '口袋工具', 4, page === 'tools') +
     '</nav>' +
     '<div class="side-foot">' +
-      '<a class="side-promo" href="tools.html">' +
-        '<span class="promo-kicker">本站自制 · 4 个小工具</span>' +
-        '<b>口袋工具箱</b>' +
-        '<p>JSON 格式化、时间戳转换、编解码、图片压缩，纯浏览器本地运行</p>' +
-        '<span class="promo-arrow">' + icon('arrow') + '</span>' +
+      '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 4 个本地小工具') + '>' +
+        '<span class="promo-mini" aria-hidden="true">' + icon('toolbox') + '</span>' +
+        '<span class="promo-body">' +
+          '<span class="promo-kicker">本站自制 · 4 个小工具</span>' +
+          '<b>口袋工具箱</b>' +
+          '<span class="promo-desc">JSON 格式化、时间戳转换、编解码、图片压缩，纯浏览器本地运行</span>' +
+        '</span>' +
+        '<span class="promo-arrow" aria-hidden="true">' + icon('arrow') + '</span>' +
       '</a>' +
-      '<button class="side-collapse" id="collapseBtn" type="button">' + icon('collapse') + '折叠侧栏</button>' +
+      '<button class="side-collapse" id="collapseBtn" type="button">' + icon('collapse') +
+        '<span class="collapse-text">折叠侧栏</span></button>' +
     '</div>';
 
+  /* ===== 悬浮提示（折叠成图标栏时显示名称） ===== */
+  var tipEl = document.createElement('div');
+  tipEl.className = 'side-tip';
+  tipEl.setAttribute('role', 'tooltip');
+  document.body.appendChild(tipEl);
+  var tipFor = null;
+
+  function canTip() { return body.classList.contains('side-collapsed') && !mq.matches; }
+  function showTip(el) {
+    var text = el.getAttribute('data-tip');
+    if (!text || !canTip()) return;
+    tipFor = el;
+    tipEl.textContent = text;
+    var r = el.getBoundingClientRect();
+    tipEl.style.left = Math.round(r.right + 10) + 'px';
+    tipEl.style.top = Math.round(r.top + r.height / 2) + 'px';
+    tipEl.classList.add('show');
+  }
+  function hideTip() { tipFor = null; tipEl.classList.remove('show'); }
+
+  mount.addEventListener('mouseover', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el && el !== tipFor) showTip(el);
+  });
+  mount.addEventListener('mouseout', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el && el === tipFor && !(e.relatedTarget && el.contains(e.relatedTarget))) hideTip();
+  });
+  mount.addEventListener('focusin', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el) showTip(el);
+  });
+  mount.addEventListener('focusout', hideTip);
+  window.addEventListener('scroll', hideTip, true);
+  window.addEventListener('resize', hideTip);
+
   /* ===== 折叠 / 抽屉交互 ===== */
-  var body = document.body;
-  var KEY = 'hzk-side-collapsed';
   var toggleBtn = document.getElementById('sideToggle');
   var mask = document.getElementById('sideMask');
-  var mq = window.matchMedia('(max-width: 900px)');
+  var collapseBtn = document.getElementById('collapseBtn');
+  var collapseText = collapseBtn ? collapseBtn.querySelector('.collapse-text') : null;
 
-  try {
-    if (localStorage.getItem(KEY) === '1') body.classList.add('side-collapsed');
-  } catch (e) {}
+  function isCollapsed() { return body.classList.contains('side-collapsed'); }
+  function closeDrawer() { body.classList.remove('side-open'); hideTip(); sync(); }
 
-  function syncAria() {
+  function sync() {
     if (toggleBtn) {
-      toggleBtn.setAttribute('aria-expanded', mq.matches ? body.classList.contains('side-open') : !body.classList.contains('side-collapsed'));
+      toggleBtn.setAttribute('aria-expanded', String(mq.matches ? body.classList.contains('side-open') : !isCollapsed()));
+      toggleBtn.setAttribute('aria-label', mq.matches ? '打开导航菜单' : (isCollapsed() ? '展开侧栏' : '折叠侧栏'));
+    }
+    if (collapseBtn) {
+      var label = mq.matches ? '关闭侧栏' : (isCollapsed() ? '展开侧栏' : '折叠侧栏');
+      collapseBtn.setAttribute('aria-label', label);
+      collapseBtn.setAttribute('data-tip', label);
+      if (collapseText) collapseText.textContent = label;
     }
   }
-  function closeDrawer() { body.classList.remove('side-open'); syncAria(); }
+
+  function setCollapsed(v) {
+    body.classList.toggle('side-collapsed', v);
+    try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+    hideTip();
+    sync();
+  }
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', function () {
       if (mq.matches) {
         body.classList.toggle('side-open');
+        hideTip();
+        sync();
       } else {
-        body.classList.toggle('side-collapsed');
-        try { localStorage.setItem(KEY, body.classList.contains('side-collapsed') ? '1' : '0'); } catch (e) {}
+        setCollapsed(!isCollapsed());
       }
-      syncAria();
     });
   }
-  var collapseBtn = document.getElementById('collapseBtn');
   if (collapseBtn) {
     collapseBtn.addEventListener('click', function () {
-      if (mq.matches) {
-        closeDrawer();
-      } else {
-        body.classList.add('side-collapsed');
-        try { localStorage.setItem(KEY, '1'); } catch (e) {}
-        syncAria();
-      }
+      if (mq.matches) closeDrawer();
+      else setCollapsed(!isCollapsed());
     });
   }
   if (mask) mask.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeDrawer();
   });
-  var onChange = function () { if (!mq.matches) body.classList.remove('side-open'); syncAria(); };
+  var onChange = function () {
+    if (!mq.matches) body.classList.remove('side-open');
+    hideTip();
+    sync();
+  };
   if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-  syncAria();
+  sync();
 })();
