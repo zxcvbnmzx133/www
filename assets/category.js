@@ -1,4 +1,4 @@
-/* 好站口袋 · 分类页：按 ?cat=分类名 渲染该分类下的子分类分组 */
+/* 悠悠的口袋 · 分类页：按 ?cat=分类名 渲染该分类下的子分类分组 */
 (function () {
   var cats = window.HZK_CATS || [];
   var sites = window.HZK_SITES || [];
@@ -31,7 +31,7 @@
   var cat = cats.filter(function (c) { return c.name === wanted; })[0] || cats[0];
   if (!cat) return;
 
-  document.title = cat.name + ' · 好站口袋';
+  document.title = cat.name + ' · 悠悠的口袋';
   document.getElementById('crumbCat').textContent = cat.name;
   document.getElementById('catDot').style.setProperty('--c', cat.color);
   document.getElementById('catTitle').textContent = cat.name;

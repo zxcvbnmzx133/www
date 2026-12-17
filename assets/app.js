@@ -1,4 +1,4 @@
-/* 好站口袋 · 首页：分类板块（子分类标签 + 查看更多）+ 全站搜索 */
+/* 悠悠的口袋 · 首页：分类板块（子分类标签 + 查看更多）+ 全站搜索 */
 (function () {
   var cats = window.HZK_CATS || [];
   var sites = window.HZK_SITES || [];

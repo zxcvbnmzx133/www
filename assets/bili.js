@@ -1,4 +1,4 @@
-/* 好站口袋 · 独立工具页 bili.html：B 站视频 → VRChat 播放器
+/* 悠悠的口袋 · 独立工具页 bili.html：B 站视频 → VRChat 播放器
  * 前端只负责收集链接和展示结果；解析与视频流转发由独立的 bili-vrc Worker 完成（源码在工作区 bili-vrc/）。
  * 部署好 Worker 后若它的地址不是下面的默认值，把 API_BASE 改掉，或在加载本文件前设置 window.HZK_BILI_API。
  */
@@ -11,7 +11,7 @@
   (function () {
     var custom = String(window.HZK_BILI_API || '').replace(/\/+$/, '');
     if (custom) API_BASES.push(custom);
-    API_BASES.push('https://bili-vrc.yoouu106698.workers.dev', 'https://bili-vrc.2550615034.workers.dev');
+    API_BASES.push('https://bili-vrc.yoou1066.workers.dev', 'https://bili-vrc.2550615034.workers.dev');
   })();
   var API_BASE = API_BASES[0];
   var activeBase = '';

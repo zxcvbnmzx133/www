@@ -1,4 +1,4 @@
-/* 好站口袋 · 工具箱逻辑（全部本地运行，不发起任何网络请求） */
+/* 悠悠的口袋 · 工具箱逻辑（全部本地运行，不发起任何网络请求） */
 (function () {
   function $(id) { return document.getElementById(id); }
   function esc(s) {

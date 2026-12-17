@@ -1,4 +1,4 @@
-/* 好站口袋 · 侧边栏：根据分类数据生成导航、桌面折叠为图标栏 / 移动端抽屉、底部卡片与悬浮提示 */
+/* 悠悠的口袋 · 侧边栏：根据分类数据生成导航、桌面折叠为图标栏 / 移动端抽屉、底部卡片与悬浮提示 */
 (function () {
   var cats = window.HZK_CATS || [];
   var sites = window.HZK_SITES || [];
@@ -69,9 +69,9 @@
 
   mount.innerHTML =
     '<div class="side-head">' +
-      '<a class="logo" href="index.html" aria-label="好站口袋 首页"' + tip('好站口袋 · 回到首页') + '>' +
-        '<span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg></span>' +
-        '<span class="logo-text">好站口袋</span>' +
+      '<a class="logo" href="index.html" aria-label="悠悠的口袋 首页"' + tip('悠悠的口袋 · 回到首页') + '>' +
+        '<span class="logo-mark" aria-hidden="true"><img src="assets/logo.webp" alt=""></span>' +
+        '<span class="logo-text">悠悠的口袋</span>' +
       '</a>' +
     '</div>' +
     '<nav class="side-nav" aria-label="分类导航">' +
