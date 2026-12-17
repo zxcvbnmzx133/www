@@ -9,89 +9,87 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6bff'/%3E%3Cpath d='M10 8h12v11a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 13h6' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="好站口袋 首页">
+<body data-page="home">
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航"></aside>
+  <div class="side-mask" id="sideMask" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sideToggle" type="button" aria-label="展开或折叠侧栏" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="logo topbar-logo" href="index.html" aria-label="好站口袋 首页">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
         </span>
         <span>好站口袋</span>
       </a>
-      <nav class="nav" aria-label="主导航">
-        <a href="index.html" class="active">好站</a>
+      <div class="search-box topbar-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="搜网站或用途，比如：图片压缩、流程图、字体…" autocomplete="off" spellcheck="false" aria-label="搜索好站">
+        <span class="kbd" aria-hidden="true">/</span>
+        <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+      </div>
+      <nav class="top-links" aria-label="快捷入口">
         <a href="tools.html">工具箱</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="hero container">
-      <div class="hero-kicker"><span class="dot" aria-hidden="true"></span><span id="heroCount">精选站点，持续增补中</span></div>
-      <h1>把<em>好用的网站</em>，装进口袋</h1>
-      <p>不堆大而全的导航，只留自己和朋友会反复打开的那些。顺手还做了几个小工具，纯浏览器本地运行，不上传任何数据。</p>
+    <main class="content">
+      <section class="hero container">
+        <div class="hero-kicker"><span class="dot" aria-hidden="true"></span><span id="heroCount">精选站点，持续增补中</span></div>
+        <h1>把<em>好用的网站</em>，装进口袋</h1>
+        <p>不堆大而全的导航，只留自己和朋友会反复打开的那些。顺手还做了几个小工具，纯浏览器本地运行，不上传任何数据。</p>
+        <div class="chips" id="chips" role="group" aria-label="按分类快捷跳转"></div>
+      </section>
 
-      <div class="search-wrap" role="search">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
-          <input id="search" type="search" placeholder="搜网站或用途，比如：图片压缩、流程图、字体…" autocomplete="off" spellcheck="false" aria-label="搜索好站">
-          <span class="kbd" aria-hidden="true">/</span>
-          <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索">×</button>
+      <div id="sections" aria-live="polite"></div>
+
+      <section class="container">
+        <div class="tools-band">
+          <div class="section-head">
+            <h2>口袋工具</h2>
+            <a href="tools.html">进入工具箱 →</a>
+          </div>
+          <div class="tools-mini-grid">
+            <a class="tool-mini" href="tools.html#json">
+              <span class="ico" aria-hidden="true">{ }</span>
+              <span><b>JSON 格式化</b><span>美化、压缩、校验</span></span>
+            </a>
+            <a class="tool-mini" href="tools.html#time">
+              <span class="ico" aria-hidden="true">TS</span>
+              <span><b>时间戳转换</b><span>秒 / 毫秒与日期互转</span></span>
+            </a>
+            <a class="tool-mini" href="tools.html#codec">
+              <span class="ico" aria-hidden="true">B64</span>
+              <span><b>编码解码</b><span>Base64 与 URL 编解码</span></span>
+            </a>
+            <a class="tool-mini" href="tools.html#image">
+              <span class="ico" aria-hidden="true">IMG</span>
+              <span><b>图片压缩</b><span>本地缩放压缩，可下载</span></span>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
-    </section>
-
-    <section class="container" aria-live="polite">
-      <div class="section-head">
-        <h2 id="sectionTitle">全部好站</h2>
-        <span class="meta" id="resultMeta"></span>
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="container">
-      <div class="tools-band">
-        <div class="section-head">
-          <h2>口袋工具</h2>
-          <a href="tools.html">进入工具箱 →</a>
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
+            </span>
+            <span>好站口袋 · 把好用的网站装进口袋</span>
+          </div>
+          <div>纯静态站点，工具全部在浏览器本地运行 · 站点仅作收藏分享，如涉侵权联系站长删除</div>
         </div>
-        <div class="tools-mini-grid">
-          <a class="tool-mini" href="tools.html#json">
-            <span class="ico" aria-hidden="true">{ }</span>
-            <span><b>JSON 格式化</b><span>美化、压缩、校验</span></span>
-          </a>
-          <a class="tool-mini" href="tools.html#time">
-            <span class="ico" aria-hidden="true">TS</span>
-            <span><b>时间戳转换</b><span>秒 / 毫秒与日期互转</span></span>
-          </a>
-          <a class="tool-mini" href="tools.html#codec">
-            <span class="ico" aria-hidden="true">B64</span>
-            <span><b>编码解码</b><span>Base64 与 URL 编解码</span></span>
-          </a>
-          <a class="tool-mini" href="tools.html#image">
-            <span class="ico" aria-hidden="true">IMG</span>
-            <span><b>图片压缩</b><span>本地缩放压缩，可下载</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
-        </span>
-        <span>好站口袋 · 把好用的网站装进口袋</span>
-      </div>
-      <div>纯静态站点，工具全部在浏览器本地运行 · 站点仅作收藏分享，如涉侵权联系站长删除</div>
-    </div>
-  </footer>
+      </footer>
+    </main>
+  </div>
+</div>
 
   <script src="assets/sites.js"></script>
+  <script src="assets/sidebar.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

@@ -9,185 +9,195 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6bff'/%3E%3Cpath d='M10 8h12v11a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13 13h6' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="好站口袋 首页">
+<body data-page="tools">
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航"></aside>
+  <div class="side-mask" id="sideMask" aria-hidden="true"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sideToggle" type="button" aria-label="展开或折叠侧栏" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="logo topbar-logo" href="index.html" aria-label="好站口袋 首页">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
         </span>
         <span>好站口袋</span>
       </a>
-      <nav class="nav" aria-label="主导航">
-        <a href="index.html">好站</a>
+      <nav class="top-links" aria-label="快捷入口">
+        <a href="index.html">好站导航</a>
         <a href="tools.html" class="active">工具箱</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="tools-hero container">
-      <h1>口袋工具</h1>
-      <p>几个自己常用的小功能。全部在浏览器本地运行，不联网、不上传，断网也能用。</p>
-    </section>
-
-    <div class="container">
-      <nav class="tool-nav" aria-label="工具导航">
-        <a href="#json">JSON 格式化</a>
-        <a href="#time">时间戳转换</a>
-        <a href="#codec">编码解码</a>
-        <a href="#image">图片压缩</a>
-      </nav>
-    </div>
-
-    <div class="container tools-wrap">
-
-      <!-- JSON 格式化 -->
-      <section class="panel" id="json">
-        <div class="panel-head">
-          <span class="ico" aria-hidden="true">{ }</span>
-          <div>
-            <h2>JSON 格式化</h2>
-            <p>粘贴 JSON，一键美化或压缩，顺手帮你校验语法。</p>
-          </div>
-        </div>
-        <textarea id="jsonIn" class="ta" placeholder='{"hello": "world", "list": [1, 2, 3]}' spellcheck="false" aria-label="输入 JSON"></textarea>
-        <div class="field-row" style="margin-top:10px">
-          <button class="btn primary" id="jsonFmt" type="button">格式化</button>
-          <button class="btn" id="jsonMin" type="button">压缩</button>
-          <button class="btn" id="jsonCopy" type="button">复制结果</button>
-          <button class="btn ghost" id="jsonClear" type="button">清空</button>
-          <select class="sel" id="jsonIndent" aria-label="缩进方式" style="margin-left:auto">
-            <option value="2">缩进 2 格</option>
-            <option value="4">缩进 4 格</option>
-            <option value="tab">Tab 缩进</option>
-          </select>
-        </div>
-        <div class="status" id="jsonStatus" role="status"></div>
-        <textarea id="jsonOut" class="ta" readonly placeholder="结果会显示在这里" spellcheck="false" aria-label="JSON 结果" style="margin-top:8px"></textarea>
+    <main class="content">
+      <section class="tools-hero container">
+        <h1>口袋工具</h1>
+        <p>几个自己常用的小功能。全部在浏览器本地运行，不联网、不上传，断网也能用。</p>
       </section>
 
-      <!-- 时间戳转换 -->
-      <section class="panel" id="time">
-        <div class="panel-head">
-          <span class="ico" aria-hidden="true">TS</span>
-          <div>
-            <h2>时间戳转换</h2>
-            <p>Unix 时间戳和日期时间互转，自动识别秒与毫秒。</p>
-          </div>
-        </div>
-
-        <div class="now-card">
-          <div>
-            <div class="label">当前 Unix 时间戳（秒）</div>
-            <div class="big" id="nowSec">—</div>
-          </div>
-          <div class="field-row" style="margin-left:auto">
-            <button class="btn small" id="copyNowSec" type="button">复制秒</button>
-            <button class="btn small" id="copyNowMs" type="button">复制毫秒</button>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div>
-            <label class="field-label" for="tsIn">时间戳 → 日期（10 位秒 / 13 位毫秒自动识别）</label>
-            <input class="inp" id="tsIn" type="text" inputmode="numeric" placeholder="例如 1766000000 或 1766000000000" autocomplete="off">
-            <div class="kv-list" id="tsOut"></div>
-          </div>
-          <div>
-            <label class="field-label" for="dtIn">日期 → 时间戳（本地时区）</label>
-            <input class="inp" id="dtIn" type="datetime-local" step="1">
-            <div class="kv-list" id="dtOut"></div>
-          </div>
-        </div>
-        <div class="status" id="timeStatus" role="status"></div>
-      </section>
-
-      <!-- 编码解码 -->
-      <section class="panel" id="codec">
-        <div class="panel-head">
-          <span class="ico" aria-hidden="true">B64</span>
-          <div>
-            <h2>编码解码</h2>
-            <p>Base64 编码/解码、URL 编码/解码，中文按 UTF-8 处理。</p>
-          </div>
-        </div>
-        <textarea id="codecIn" class="ta short" placeholder="输入要编码或解码的文本…" spellcheck="false" aria-label="输入文本"></textarea>
-        <div class="field-row" style="margin-top:10px">
-          <button class="btn primary" data-codec="b64enc" type="button">Base64 编码</button>
-          <button class="btn" data-codec="b64dec" type="button">Base64 解码</button>
-          <button class="btn" data-codec="urlenc" type="button">URL 编码</button>
-          <button class="btn" data-codec="urldec" type="button">URL 解码</button>
-          <button class="btn ghost" id="codecCopy" type="button">复制结果</button>
-          <button class="btn ghost" id="codecClear" type="button">清空</button>
-        </div>
-        <div class="status" id="codecStatus" role="status"></div>
-        <textarea id="codecOut" class="ta short" readonly placeholder="结果会显示在这里" spellcheck="false" aria-label="结果" style="margin-top:8px"></textarea>
-      </section>
-
-      <!-- 图片压缩 -->
-      <section class="panel" id="image">
-        <div class="panel-head">
-          <span class="ico" aria-hidden="true">IMG</span>
-          <div>
-            <h2>图片压缩</h2>
-            <p>用浏览器自带的画布压缩图片，可限宽、调质量、转 WebP，不会上传到任何服务器。</p>
-          </div>
-        </div>
-
-        <div class="drop" id="drop" tabindex="0" role="button" aria-label="选择或拖入图片">
-          <b>点击选择图片</b>，或把图片拖到这里<br>
-          <span style="font-size:12.5px">支持 JPG / PNG / WebP，图片只留在本机内存里</span>
-          <input type="file" id="file" accept="image/*" hidden>
-        </div>
-
-        <div class="compress-opts">
-          <label>质量
-            <input type="range" id="quality" min="0.3" max="0.95" step="0.05" value="0.8">
-            <span class="val" id="qualityVal">80%</span>
-          </label>
-          <label>最大宽度
-            <input type="number" id="maxW" min="0" step="10" placeholder="不限" inputmode="numeric"> px
-          </label>
-          <label>输出
-            <select class="sel" id="format" style="height:34px">
-              <option value="auto">保持原格式</option>
-              <option value="jpeg">JPEG</option>
-              <option value="webp">WebP</option>
-              <option value="png">PNG</option>
-            </select>
-          </label>
-          <button class="btn primary" id="doCompress" type="button" disabled>开始压缩</button>
-        </div>
-        <div class="status" id="imgStatus" role="status"></div>
-
-        <div class="result-box" id="imgResult">
-          <div class="result-stats" id="imgStats"></div>
-          <div class="preview-row">
-            <div class="preview-item"><img id="prevBefore" alt="压缩前预览"><span>压缩前</span></div>
-            <div class="preview-item"><img id="prevAfter" alt="压缩后预览"><span>压缩后</span></div>
-          </div>
-          <div class="field-row" style="margin-top:12px">
-            <a class="btn primary" id="imgDownload" download="compressed.jpg">下载压缩后的图片</a>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
-        </span>
-        <span>好站口袋 · 把好用的网站装进口袋</span>
+      <div class="container">
+        <nav class="tool-nav" aria-label="工具导航">
+          <a href="#json">JSON 格式化</a>
+          <a href="#time">时间戳转换</a>
+          <a href="#codec">编码解码</a>
+          <a href="#image">图片压缩</a>
+        </nav>
       </div>
-      <div>纯静态站点，工具全部在浏览器本地运行 · 不上传任何数据</div>
-    </div>
-  </footer>
 
+      <div class="container tools-wrap">
+
+        <!-- JSON 格式化 -->
+        <section class="panel" id="json">
+          <div class="panel-head">
+            <span class="ico" aria-hidden="true">{ }</span>
+            <div>
+              <h2>JSON 格式化</h2>
+              <p>粘贴 JSON，一键美化或压缩，顺手帮你校验语法。</p>
+            </div>
+          </div>
+          <textarea id="jsonIn" class="ta" placeholder='{"hello": "world", "list": [1, 2, 3]}' spellcheck="false" aria-label="输入 JSON"></textarea>
+          <div class="field-row" style="margin-top:10px">
+            <button class="btn primary" id="jsonFmt" type="button">格式化</button>
+            <button class="btn" id="jsonMin" type="button">压缩</button>
+            <button class="btn" id="jsonCopy" type="button">复制结果</button>
+            <button class="btn ghost" id="jsonClear" type="button">清空</button>
+            <select class="sel" id="jsonIndent" aria-label="缩进方式" style="margin-left:auto">
+              <option value="2">缩进 2 格</option>
+              <option value="4">缩进 4 格</option>
+              <option value="tab">Tab 缩进</option>
+            </select>
+          </div>
+          <div class="status" id="jsonStatus" role="status"></div>
+          <textarea id="jsonOut" class="ta" readonly placeholder="结果会显示在这里" spellcheck="false" aria-label="JSON 结果" style="margin-top:8px"></textarea>
+        </section>
+
+        <!-- 时间戳转换 -->
+        <section class="panel" id="time">
+          <div class="panel-head">
+            <span class="ico" aria-hidden="true">TS</span>
+            <div>
+              <h2>时间戳转换</h2>
+              <p>Unix 时间戳和日期时间互转，自动识别秒与毫秒。</p>
+            </div>
+          </div>
+
+          <div class="now-card">
+            <div>
+              <div class="label">当前 Unix 时间戳（秒）</div>
+              <div class="big" id="nowSec">—</div>
+            </div>
+            <div class="field-row" style="margin-left:auto">
+              <button class="btn small" id="copyNowSec" type="button">复制秒</button>
+              <button class="btn small" id="copyNowMs" type="button">复制毫秒</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label" for="tsIn">时间戳 → 日期（10 位秒 / 13 位毫秒自动识别）</label>
+              <input class="inp" id="tsIn" type="text" inputmode="numeric" placeholder="例如 1766000000 或 1766000000000" autocomplete="off">
+              <div class="kv-list" id="tsOut"></div>
+            </div>
+            <div>
+              <label class="field-label" for="dtIn">日期 → 时间戳（本地时区）</label>
+              <input class="inp" id="dtIn" type="datetime-local" step="1">
+              <div class="kv-list" id="dtOut"></div>
+            </div>
+          </div>
+          <div class="status" id="timeStatus" role="status"></div>
+        </section>
+
+        <!-- 编码解码 -->
+        <section class="panel" id="codec">
+          <div class="panel-head">
+            <span class="ico" aria-hidden="true">B64</span>
+            <div>
+              <h2>编码解码</h2>
+              <p>Base64 编码/解码、URL 编码/解码，中文按 UTF-8 处理。</p>
+            </div>
+          </div>
+          <textarea id="codecIn" class="ta short" placeholder="输入要编码或解码的文本…" spellcheck="false" aria-label="输入文本"></textarea>
+          <div class="field-row" style="margin-top:10px">
+            <button class="btn primary" data-codec="b64enc" type="button">Base64 编码</button>
+            <button class="btn" data-codec="b64dec" type="button">Base64 解码</button>
+            <button class="btn" data-codec="urlenc" type="button">URL 编码</button>
+            <button class="btn" data-codec="urldec" type="button">URL 解码</button>
+            <button class="btn ghost" id="codecCopy" type="button">复制结果</button>
+            <button class="btn ghost" id="codecClear" type="button">清空</button>
+          </div>
+          <div class="status" id="codecStatus" role="status"></div>
+          <textarea id="codecOut" class="ta short" readonly placeholder="结果会显示在这里" spellcheck="false" aria-label="结果" style="margin-top:8px"></textarea>
+        </section>
+
+        <!-- 图片压缩 -->
+        <section class="panel" id="image">
+          <div class="panel-head">
+            <span class="ico" aria-hidden="true">IMG</span>
+            <div>
+              <h2>图片压缩</h2>
+              <p>用浏览器自带的画布压缩图片，可限宽、调质量、转 WebP，不会上传到任何服务器。</p>
+            </div>
+          </div>
+
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="选择或拖入图片">
+            <b>点击选择图片</b>，或把图片拖到这里<br>
+            <span style="font-size:12.5px">支持 JPG / PNG / WebP，图片只留在本机内存里</span>
+            <input type="file" id="file" accept="image/*" hidden>
+          </div>
+
+          <div class="compress-opts">
+            <label>质量
+              <input type="range" id="quality" min="0.3" max="0.95" step="0.05" value="0.8">
+              <span class="val" id="qualityVal">80%</span>
+            </label>
+            <label>最大宽度
+              <input type="number" id="maxW" min="0" step="10" placeholder="不限" inputmode="numeric"> px
+            </label>
+            <label>输出
+              <select class="sel" id="format" style="height:34px">
+                <option value="auto">保持原格式</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+                <option value="png">PNG</option>
+              </select>
+            </label>
+            <button class="btn primary" id="doCompress" type="button" disabled>开始压缩</button>
+          </div>
+          <div class="status" id="imgStatus" role="status"></div>
+
+          <div class="result-box" id="imgResult">
+            <div class="result-stats" id="imgStats"></div>
+            <div class="preview-row">
+              <div class="preview-item"><img id="prevBefore" alt="压缩前预览"><span>压缩前</span></div>
+              <div class="preview-item"><img id="prevAfter" alt="压缩后预览"><span>压缩后</span></div>
+            </div>
+            <div class="field-row" style="margin-top:12px">
+              <a class="btn primary" id="imgDownload" download="compressed.jpg">下载压缩后的图片</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V13a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V3.5z"/><path d="M9.5 8.5h5"/></svg>
+            </span>
+            <span>好站口袋 · 把好用的网站装进口袋</span>
+          </div>
+          <div>纯静态站点，工具全部在浏览器本地运行 · 不上传任何数据</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+  <script src="assets/sites.js"></script>
+  <script src="assets/sidebar.js"></script>
   <script src="assets/tools.js"></script>
 </body>
 </html>

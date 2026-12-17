@@ -1,20 +1,19 @@
-/* 好站口袋 · 首页交互：渲染、搜索、分类筛选 */
+/* 好站口袋 · 首页：分类板块（子分类标签 + 查看更多）+ 全站搜索 */
 (function () {
   var cats = window.HZK_CATS || [];
   var sites = window.HZK_SITES || [];
   var colorOf = {};
   cats.forEach(function (c) { colorOf[c.name] = c.color; });
 
-  var grid = document.getElementById('grid');
+  var sectionsEl = document.getElementById('sections');
   var chipBox = document.getElementById('chips');
   var search = document.getElementById('search');
   var clearBtn = document.getElementById('searchClear');
-  var meta = document.getElementById('resultMeta');
   var heroCount = document.getElementById('heroCount');
-  var sectionTitle = document.getElementById('sectionTitle');
 
-  var activeCat = '全部';
   var keyword = '';
+  var subPick = {};
+  var HOME_LIMIT = 8;
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (m) {
@@ -24,66 +23,110 @@
   function hostOf(u) {
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
-  function countOf(cat) {
-    if (cat === '全部') return sites.length;
-    return sites.filter(function (s) { return s.c === cat; }).length;
+  function catUrl(name) {
+    return 'category.html?cat=' + encodeURIComponent(name);
   }
-
-  /* 顶部分类 chips */
-  function renderChips() {
-    var all = ['全部'].concat(cats.map(function (c) { return c.name; }));
-    chipBox.innerHTML = all.map(function (name) {
-      var color = colorOf[name] || 'var(--muted)';
-      var sw = name === '全部' ? '' : '<span class="swatch" style="--c:' + color + '"></span>';
-      var active = name === activeCat ? ' active' : '';
-      return '<button type="button" class="chip' + active + '" data-cat="' + esc(name) + '" aria-pressed="' + (name === activeCat) + '">' +
-        sw + esc(name) + '<span class="count">' + countOf(name) + '</span></button>';
-    }).join('');
+  function sitesOf(name) {
+    return sites.filter(function (s) { return s.c === name; });
   }
-
-  function matches(s) {
-    if (activeCat !== '全部' && s.c !== activeCat) return false;
-    if (!keyword) return true;
-    var hay = (s.n + ' ' + s.d + ' ' + s.c + ' ' + hostOf(s.u)).toLowerCase();
-    var words = keyword.toLowerCase().split(/\s+/).filter(Boolean);
-    return words.every(function (w) { return hay.indexOf(w) !== -1; });
+  function subsOf(name) {
+    var seen = {}, out = [];
+    sitesOf(name).forEach(function (s) {
+      var k = s.s || '其他';
+      if (!seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    return out;
   }
 
   function cardHtml(s) {
     var color = colorOf[s.c] || 'var(--muted)';
     return '<a class="card" href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer" style="--c:' + color + '" title="' + esc(s.n + ' · ' + s.d) + '">' +
-      '<div class="card-top">' +
-        '<span class="tile" aria-hidden="true">' + esc(s.n.trim().charAt(0)) + '</span>' +
-        '<div class="card-top-text"><h3>' + esc(s.n) + '</h3><div class="host">' + esc(hostOf(s.u)) + '</div></div>' +
-      '</div>' +
+      '<span class="tile" aria-hidden="true">' + esc(s.n.trim().charAt(0)) + '</span>' +
+      '<div class="card-title"><h3>' + esc(s.n) + '</h3><div class="host">' + esc(hostOf(s.u)) + '</div></div>' +
       '<p class="desc">' + esc(s.d) + '</p>' +
-      '<div class="card-bottom"><span class="tag" style="--c:' + color + '">' + esc(s.c) + '</span>' +
+      '<div class="card-bottom"><span class="tag" style="--c:' + color + '">' + esc(s.s || s.c) + '</span>' +
         '<span class="go">访问<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>' +
       '</div></a>';
   }
 
-  function render() {
-    var list = sites.filter(matches);
-    if (list.length) {
-      grid.innerHTML = list.map(cardHtml).join('');
-    } else {
-      grid.innerHTML = '<div class="empty"><strong>没找到匹配的站点</strong>换个关键词试试，或者看看别的分类。<br><button type="button" id="resetBtn">清空筛选，看全部</button></div>';
-    }
-    var base = activeCat === '全部' ? '全部好站' : activeCat;
-    sectionTitle.textContent = keyword ? '搜索结果' : base;
-    meta.textContent = keyword
-      ? '“' + keyword + '” · 找到 ' + list.length + ' 个'
-      : '共 ' + list.length + ' 个站点';
-    heroCount.textContent = sites.length + ' 个精选站点，持续增补中';
-    clearBtn.classList.toggle('show', !!keyword);
+  /* 顶部分类快捷跳转 */
+  function renderChips() {
+    chipBox.innerHTML = cats.map(function (c, i) {
+      return '<a class="chip" href="#cat-' + i + '" style="--c:' + c.color + '">' +
+        '<span class="swatch"></span>' + esc(c.name) + '<span class="count">' + sitesOf(c.name).length + '</span></a>';
+    }).join('');
   }
 
-  chipBox.addEventListener('click', function (e) {
-    var btn = e.target.closest('.chip');
-    if (!btn) return;
-    activeCat = btn.getAttribute('data-cat');
-    renderChips();
-    render();
+  function matchesKeyword(s, words) {
+    var hay = (s.n + ' ' + s.d + ' ' + s.c + ' ' + (s.s || '') + ' ' + hostOf(s.u)).toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function subTabsHtml(cat, subs, chosen) {
+    if (subs.length < 2) return '';
+    var all = ['全部'].concat(subs);
+    return '<div class="subtabs" role="tablist" aria-label="' + esc(cat.name) + ' 子分类">' + all.map(function (name) {
+      var active = name === chosen;
+      return '<button type="button" role="tab" aria-selected="' + active + '" class="subtab' + (active ? ' active' : '') + '" data-cat="' + esc(cat.name) + '" data-sub="' + esc(name) + '">' + esc(name) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function sectionHtml(cat, idx) {
+    var all = sitesOf(cat.name);
+    var subs = subsOf(cat.name);
+    var chosen = subPick[cat.name] || '全部';
+    var list = chosen === '全部' ? all : all.filter(function (s) { return (s.s || '其他') === chosen; });
+    var shown = chosen === '全部' ? list.slice(0, HOME_LIMIT) : list;
+    return '<section class="cat-section container" id="cat-' + idx + '">' +
+      '<div class="cat-head">' +
+        '<div class="cat-title"><span class="cat-dot" style="--c:' + cat.color + '"></span><h2>' + esc(cat.name) + '</h2>' +
+          '<span class="cat-count">' + all.length + ' 个网站</span></div>' +
+        '<a class="more-link" href="' + catUrl(cat.name) + '">查看更多 →</a>' +
+      '</div>' +
+      subTabsHtml(cat, subs, chosen) +
+      '<div class="grid">' + shown.map(cardHtml).join('') + '</div>' +
+    '</section>';
+  }
+
+  function searchSectionHtml(words) {
+    var list = sites.filter(function (s) { return matchesKeyword(s, words); });
+    var head = '<div class="cat-head">' +
+      '<div class="cat-title"><span class="cat-dot" style="--c:var(--brand)"></span><h2>搜索结果</h2>' +
+        '<span class="cat-count">“' + esc(keyword) + '” · ' + list.length + ' 个网站</span></div>' +
+      '<button type="button" class="more-link link-btn" id="resetBtn">清空搜索</button>' +
+    '</div>';
+    if (!list.length) {
+      return '<section class="cat-section container" id="searchResult">' + head +
+        '<div class="empty"><strong>没找到匹配的站点</strong>换个关键词试试：比如「简历」「字体」「流程图」「番剧」。</div></section>';
+    }
+    return '<section class="cat-section container" id="searchResult">' + head +
+      '<div class="grid">' + list.map(cardHtml).join('') + '</div></section>';
+  }
+
+  function render() {
+    heroCount.textContent = sites.length + ' 个好站 · ' + cats.length + ' 大分类 · 持续增补中';
+    clearBtn.classList.toggle('show', !!keyword);
+    if (keyword) {
+      var words = keyword.toLowerCase().split(/\s+/).filter(Boolean);
+      sectionsEl.innerHTML = searchSectionHtml(words);
+      return;
+    }
+    sectionsEl.innerHTML = cats.map(sectionHtml).join('');
+  }
+
+  sectionsEl.addEventListener('click', function (e) {
+    var tab = e.target.closest('.subtab');
+    if (tab) {
+      subPick[tab.getAttribute('data-cat')] = tab.getAttribute('data-sub');
+      render();
+      return;
+    }
+    if (e.target.closest('#resetBtn')) {
+      search.value = '';
+      keyword = '';
+      render();
+      search.focus();
+    }
   });
 
   search.addEventListener('input', function () {
@@ -111,16 +154,6 @@
     keyword = '';
     render();
     search.focus();
-  });
-
-  grid.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'resetBtn') {
-      activeCat = '全部';
-      keyword = '';
-      search.value = '';
-      renderChips();
-      render();
-    }
   });
 
   renderChips();
