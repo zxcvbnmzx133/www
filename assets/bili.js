@@ -5,7 +5,7 @@
 (function () {
   var root = document.getElementById('bili');
   if (!root) return;
-  var API_BASE = String(window.HZK_BILI_API || 'https://bili-vrc.2550615034.workers.dev').replace(/\/+$/, '');
+  var API_BASE = String(window.HZK_BILI_API || 'https://bili-vrc.yoouu106698.workers.dev').replace(/\/+$/, '');
 
   function $(id) { return document.getElementById(id); }
   var inp = $('biliIn'), go = $('biliGo'), status = $('biliStatus'), result = $('biliResult');
