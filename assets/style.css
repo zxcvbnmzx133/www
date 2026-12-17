@@ -350,10 +350,11 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
 .content { flex: 1 0 auto; }
 .content.container { width: 100%; }
 
-/* 侧栏：桌面展开 252px，可折叠成 68px 图标栏；≤900px 变抽屉 */
+/* 侧栏：桌面展开 252px，可折叠成 68px 图标栏；≤900px 变抽屉
+   侧栏只列主要分类（隐藏名单见 sidebar.js 的 SIDEBAR_HIDE），行高留出呼吸感，再按窗口高度分档收紧 */
 .sidebar {
   width: 252px; flex: none; position: sticky; top: 0; height: 100vh; z-index: 70;
-  display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 10px;
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 12px 10px;
   background: var(--surface); border-right: 1px solid var(--border);
   overflow-y: auto; overflow-x: hidden;
   scrollbar-width: thin;
@@ -364,28 +365,28 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
 .sidebar::-webkit-scrollbar-track { background: transparent; }
 .sidebar::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 32%, transparent); border-radius: 999px; }
 .sidebar::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--muted) 55%, transparent); }
-.side-head { padding: 0 8px 6px; display: flex; align-items: center; min-height: 38px; }
-.side-head .logo { font-size: 16.5px; gap: 9px; white-space: nowrap; min-width: 0; border-radius: 10px; }
-.side-head .logo-mark { width: 32px; height: 32px; border-radius: 10px; }
-.side-head .logo-mark svg { width: 18px; height: 18px; }
-.side-nav { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; }
+.side-head { padding: 0 8px 6px; display: flex; align-items: center; min-height: 40px; }
+.side-head .logo { font-size: 17px; gap: 9px; white-space: nowrap; min-width: 0; border-radius: 10px; }
+.side-head .logo-mark { width: 34px; height: 34px; border-radius: 11px; }
+.side-head .logo-mark svg { width: 19px; height: 19px; }
+.side-nav { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
 .side-link {
-  display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 10px; border-radius: 9px;
-  font-size: 13.5px; color: var(--muted); white-space: nowrap;
+  display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 10px; border-radius: 10px;
+  font-size: 14px; color: var(--muted); white-space: nowrap;
   transition: background .15s, color .15s;
 }
-.side-link svg { width: 17px; height: 17px; flex: none; }
+.side-link svg { width: 18px; height: 18px; flex: none; }
 .side-link .side-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.side-link .side-count { font-size: 11px; font-family: var(--mono); opacity: .65; }
+.side-link .side-count { font-size: 11.5px; font-family: var(--mono); opacity: .65; }
 .side-link:hover { background: var(--surface-2); color: var(--text); }
 .side-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .side-link.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
 .side-link.active .side-count { opacity: .9; }
-.side-sep { height: 1px; background: var(--border); margin: 6px 6px; flex: none; }
+.side-sep { height: 1px; background: var(--border); margin: 8px 6px; flex: none; }
 
-.side-foot { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; gap: 4px; flex: none; }
+.side-foot { margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; flex: none; }
 .side-promo {
-  position: relative; display: block; border-radius: 13px; padding: 10px 12px;
+  position: relative; display: block; border-radius: 14px; padding: 11px 12px;
   background: linear-gradient(135deg, #4f5bff 0%, #8b3dff 100%); color: #fff;
   box-shadow: 0 10px 24px -14px rgba(79, 91, 255, .85);
   transition: filter .15s, transform .15s;
@@ -395,14 +396,14 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
 .side-promo .promo-mini { display: none; width: 22px; height: 22px; }
 .side-promo .promo-mini svg { display: block; width: 22px; height: 22px; }
 .side-promo .promo-body { display: block; }
-.side-promo .promo-kicker { display: inline-block; font-size: 10.5px; line-height: 1.5; opacity: .94; background: rgba(255, 255, 255, .18); padding: 1px 7px; border-radius: 999px; margin-bottom: 5px; }
-.side-promo b { display: block; font-size: 14.5px; line-height: 1.4; font-weight: 650; margin-bottom: 2px; }
-.side-promo .promo-desc { display: block; font-size: 11.5px; line-height: 1.5; opacity: .9; }
+.side-promo .promo-kicker { display: inline-block; font-size: 11px; line-height: 1.5; opacity: .94; background: rgba(255, 255, 255, .18); padding: 1px 8px; border-radius: 999px; margin-bottom: 6px; }
+.side-promo b { display: block; font-size: 15px; line-height: 1.4; font-weight: 650; margin-bottom: 2px; }
+.side-promo .promo-desc { display: block; font-size: 12px; line-height: 1.5; opacity: .9; }
 .side-promo .promo-arrow { position: absolute; top: 11px; right: 11px; width: 15px; height: 15px; opacity: .92; }
 .side-promo .promo-arrow svg { width: 15px; height: 15px; display: block; }
 .side-collapse {
-  display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 0; border-radius: 9px;
-  background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; text-align: left; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 0; border-radius: 9px;
+  background: none; color: var(--muted); font-size: 13px; cursor: pointer; text-align: left; white-space: nowrap;
   transition: background .15s, color .15s;
 }
 .side-collapse:hover { background: var(--surface-2); color: var(--text); }
@@ -412,45 +413,50 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
 
 /* 桌面折叠态：只留图标，鼠标悬停 / 键盘聚焦时显示名称提示 */
 @media (min-width: 901px) {
-  body.side-collapsed .sidebar { width: 68px; padding: 14px 10px 10px; }
+  body.side-collapsed .sidebar { width: 68px; padding: 16px 10px 10px; }
   body.side-collapsed .side-head { justify-content: center; padding: 0 0 6px; }
   body.side-collapsed .side-head .logo { gap: 0; }
   body.side-collapsed .side-head .logo-text { display: none; }
   body.side-collapsed .side-nav { align-items: center; gap: 1px; }
-  body.side-collapsed .side-link { width: 34px; height: 34px; padding: 0; justify-content: center; gap: 0; border-radius: 10px; }
+  body.side-collapsed .side-link { width: 36px; height: 36px; padding: 0; justify-content: center; gap: 0; border-radius: 11px; }
   body.side-collapsed .side-link .side-text,
   body.side-collapsed .side-link .side-count { display: none; }
-  body.side-collapsed .side-link svg { width: 18px; height: 18px; }
-  body.side-collapsed .side-sep { width: 22px; margin: 4px auto; }
+  body.side-collapsed .side-link svg { width: 19px; height: 19px; }
+  body.side-collapsed .side-sep { width: 24px; margin: 6px auto; }
   body.side-collapsed .side-foot { align-items: center; gap: 4px; padding-top: 4px; }
-  body.side-collapsed .side-promo { width: 36px; height: 36px; padding: 0; border-radius: 11px; display: grid; place-items: center; }
+  body.side-collapsed .side-promo { width: 38px; height: 38px; padding: 0; border-radius: 12px; display: grid; place-items: center; }
   body.side-collapsed .side-promo .promo-body,
   body.side-collapsed .side-promo .promo-arrow { display: none; }
   body.side-collapsed .side-promo .promo-mini { display: grid; place-items: center; width: 20px; height: 20px; }
   body.side-collapsed .side-promo .promo-mini svg { width: 20px; height: 20px; }
-  body.side-collapsed .side-collapse { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 10px; }
+  body.side-collapsed .side-collapse { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 11px; }
   body.side-collapsed .side-collapse .collapse-text { display: none; }
-  body.side-collapsed .side-collapse svg { transform: rotate(180deg); width: 18px; height: 18px; }
+  body.side-collapsed .side-collapse svg { transform: rotate(180deg); width: 19px; height: 19px; }
 }
 
-/* 矮窗口（笔记本半屏、放大显示等）：再收紧一档，保证整栏不被截断、不出滚动条 */
-@media (min-width: 901px) and (max-height: 640px) {
-  .sidebar { padding-top: 10px; padding-bottom: 8px; }
-  .side-link { height: 28px; }
+/* 高度分档：≤667 略收紧（行高 30）；≤590 隐藏推广卡说明（行高 26）；≤500 隐藏推广卡（行高 25）。保证各档都在对应高度内放得下 */
+@media (min-width: 901px) and (max-height: 667px) {
+  .sidebar { padding-top: 10px; padding-bottom: 8px; gap: 3px; }
+  .side-link { height: 30px; }
   .side-sep { margin: 4px 6px; }
   .side-foot { padding-top: 4px; gap: 2px; }
-  .side-promo { padding: 9px 12px; }
-  .side-promo .promo-kicker, .side-promo .promo-desc { display: none; }
-  .side-promo b { margin-bottom: 0; }
   .side-collapse { height: 28px; }
-  body.side-collapsed .sidebar { padding-top: 10px; padding-bottom: 8px; }
-  body.side-collapsed .side-link { width: 30px; height: 30px; }
-  body.side-collapsed .side-promo { width: 32px; height: 32px; }
-  body.side-collapsed .side-collapse { width: 30px; height: 30px; }
+  body.side-collapsed .sidebar { padding-top: 10px; padding-bottom: 8px; gap: 3px; }
+  body.side-collapsed .side-link { width: 32px; height: 32px; }
+  body.side-collapsed .side-sep { width: 22px; margin: 4px auto; }
+  body.side-collapsed .side-promo { width: 34px; height: 34px; }
+  body.side-collapsed .side-collapse { width: 32px; height: 32px; }
 }
-
-/* 特别矮的窗口（半屏横放等）：进一步收紧并隐藏推广卡，保证导航与折叠按钮始终可见 */
-@media (min-width: 901px) and (max-height: 540px) {
+@media (min-width: 901px) and (max-height: 590px) {
+  .side-link { height: 26px; }
+  .side-promo .promo-desc { display: none; }
+  body.side-collapsed .side-link { width: 28px; height: 28px; }
+  body.side-collapsed .side-link svg { width: 17px; height: 17px; }
+  body.side-collapsed .side-sep { width: 20px; margin: 3px auto; }
+  body.side-collapsed .side-promo { width: 30px; height: 30px; }
+  body.side-collapsed .side-collapse { width: 28px; height: 28px; }
+}
+@media (min-width: 901px) and (max-height: 500px) {
   .sidebar { padding-top: 8px; padding-bottom: 6px; gap: 3px; }
   .side-head { min-height: 32px; padding-bottom: 4px; }
   .side-head .logo-mark { width: 28px; height: 28px; border-radius: 9px; }
@@ -462,27 +468,7 @@ select.sel { height: 40px; padding: 0 10px; width: auto; }
   body.side-collapsed .sidebar { padding-top: 8px; padding-bottom: 6px; gap: 3px; }
   body.side-collapsed .side-head { min-height: 32px; padding-bottom: 4px; }
   body.side-collapsed .side-link { width: 26px; height: 25px; }
-  body.side-collapsed .side-link svg { width: 17px; height: 17px; }
-  body.side-collapsed .side-sep { margin: 3px auto; }
-  body.side-collapsed .side-promo { display: none; }
-  body.side-collapsed .side-collapse { width: 26px; height: 26px; }
-}
-
-/* 特别矮的窗口（半屏横放等）：进一步收紧并隐藏推广卡，保证导航与折叠按钮始终可见 */
-@media (min-width: 901px) and (max-height: 540px) {
-  .sidebar { padding-top: 8px; padding-bottom: 6px; gap: 3px; }
-  .side-head { min-height: 32px; padding-bottom: 4px; }
-  .side-head .logo-mark { width: 28px; height: 28px; border-radius: 9px; }
-  .side-link { height: 26px; }
-  .side-sep { margin: 3px 6px; }
-  .side-foot { padding-top: 2px; gap: 2px; }
-  .side-promo { display: none; }
-  .side-collapse { height: 26px; }
-  body.side-collapsed .sidebar { padding-top: 8px; padding-bottom: 6px; gap: 3px; }
-  body.side-collapsed .side-head { min-height: 32px; padding-bottom: 4px; }
-  body.side-collapsed .side-link { width: 26px; height: 26px; }
-  body.side-collapsed .side-link svg { width: 17px; height: 17px; }
-  body.side-collapsed .side-sep { margin: 3px auto; }
+  body.side-collapsed .side-sep { width: 20px; margin: 3px auto; }
   body.side-collapsed .side-promo { display: none; }
   body.side-collapsed .side-collapse { width: 26px; height: 26px; }
 }

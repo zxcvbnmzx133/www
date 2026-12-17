@@ -51,6 +51,13 @@
     activeCat = new URLSearchParams(location.search).get('cat') || (cats[0] && cats[0].name) || '';
   }
 
+  /* 侧栏只列主要分类，避免一列太长显得拥挤；没列出的分类在首页顶部标签、首页板块和分类页底部翻页里都能进。
+     想换哪几个显示，改下面这个隐藏名单即可（进入对应分类页时会临时显示当前分类，保证高亮不丢）。 */
+  var SIDEBAR_HIDE = ['设计灵感', '资源素材', '社区资讯'];
+  var sideCats = cats.filter(function (c) {
+    return SIDEBAR_HIDE.indexOf(c.name) < 0 || (page === 'category' && c.name === activeCat);
+  });
+
   var linkHtml = function (href, iconName, text, count, active) {
     var label = text + (count != null ? ' · ' + count + ' 个网站' : '');
     return '<a class="side-link' + (active ? ' active' : '') + '" href="' + href + '"' + tip(label) +
@@ -69,7 +76,7 @@
     '<nav class="side-nav" aria-label="分类导航">' +
       linkHtml('index.html', 'home', '全部好站', sites.length, page === 'home') +
       '<div class="side-sep" role="separator"></div>' +
-      cats.map(function (c) {
+      sideCats.map(function (c) {
         return linkHtml(catUrl(c.name), c.name, c.name, countOf(c.name), page === 'category' && activeCat === c.name);
       }).join('') +
       '<div class="side-sep" role="separator"></div>' +
