@@ -31,6 +31,7 @@
     "VRChat": S + '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="12" r="1"/><path d="M4 4.5h16"/>' + E,
     "游戏娱乐": S + '<rect x="6" y="10" width="12" height="8" rx="4"/><path d="M9.5 13v2M8.5 14h2"/><circle cx="15" cy="14" r=".8"/><path d="M8 10l1-4h6l1 4"/>' + E,
     tools: S + '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 21H3l8.2-8.2"/><path d="M9 3l6 6"/><path d="M14.5 3.5l6 6"/>' + E,
+    bili: S + '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2l5.2 2.8L10 14.8z"/>' + E,
     toolbox: S + '<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>' + E,
     collapse: S + '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/>' + E,
     arrow: S + '<path d="M7 17L17 7"/><path d="M8 7h9v9"/>' + E
@@ -80,15 +81,16 @@
         return linkHtml(catUrl(c.name), c.name, c.name, countOf(c.name), page === 'category' && activeCat === c.name);
       }).join('') +
       '<div class="side-sep" role="separator"></div>' +
-      linkHtml('tools.html', 'toolbox', '口袋工具', 5, page === 'tools') +
+      linkHtml('tools.html', 'toolbox', '口袋工具', 4, page === 'tools') +
+      linkHtml('bili.html', 'bili', 'B 站 → VRChat', null, page === 'bili') +
     '</nav>' +
     '<div class="side-foot">' +
-      '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 5 个小工具') + '>' +
+      '<a class="side-promo" href="tools.html"' + tip('口袋工具箱 · 4 个小工具') + '>' +
         '<span class="promo-mini" aria-hidden="true">' + icon('toolbox') + '</span>' +
         '<span class="promo-body">' +
-          '<span class="promo-kicker">5 个小工具 · 持续更新</span>' +
+          '<span class="promo-kicker">4 个小工具 · 持续更新</span>' +
           '<b>口袋工具箱</b>' +
-          '<span class="promo-desc">新增 B 站视频转 VRChat 播放地址</span>' +
+          '<span class="promo-desc">JSON、时间戳、编解码、图片压缩</span>' +
         '</span>' +
         '<span class="promo-arrow" aria-hidden="true">' + icon('arrow') + '</span>' +
       '</a>' +

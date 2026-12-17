@@ -34,7 +34,7 @@
     <main class="content">
       <section class="tools-hero container">
         <h1>口袋工具</h1>
-        <p>几个自己常用的小功能。本地工具全部在浏览器里运行、不上传数据；B 站转 VRChat 通过独立 Worker 解析视频链接。</p>
+        <p>四个自己常用的小功能，全部在浏览器里本地运行、不上传数据。</p>
       </section>
 
       <div class="container">
@@ -42,7 +42,6 @@
           <a href="#json">JSON 格式化</a>
           <a href="#time">时间戳转换</a>
           <a href="#codec">编码解码</a>
-          <a href="#bili">B 站 → VRChat</a>
           <a href="#image">图片压缩</a>
         </nav>
       </div>
@@ -132,49 +131,6 @@
           <textarea id="codecOut" class="ta short" readonly placeholder="结果会显示在这里" spellcheck="false" aria-label="结果" style="margin-top:8px"></textarea>
         </section>
 
-        <!-- B 站 → VRChat 播放器 -->
-        <section class="panel" id="bili">
-          <div class="panel-head">
-            <span class="ico" aria-hidden="true">B站</span>
-            <div>
-              <h2>B 站 → VRChat 播放器</h2>
-              <p>粘贴 B 站视频链接或 App 分享文本，生成能直接填进 VRChat 视频播放器 URL 输入框的地址；不需要登录 B 站账号。</p>
-            </div>
-          </div>
-
-          <label class="field-label" for="biliIn" style="margin-top:0">B 站链接 / 分享文本</label>
-          <textarea id="biliIn" class="ta short" placeholder="例如：https://www.bilibili.com/video/BV1xxxxxxxxx&#10;或直接粘贴 App 里「分享 → 复制链接」出来的整段文字" spellcheck="false" aria-label="B 站链接或分享文本"></textarea>
-          <div class="field-row" style="margin-top:10px">
-            <div class="seg" id="biliQn" role="group" aria-label="清晰度">
-              <button type="button" data-qn="64" class="on">720P</button>
-              <button type="button" data-qn="32">480P</button>
-              <button type="button" data-qn="16">360P</button>
-            </div>
-            <button class="btn primary" id="biliGo" type="button">解析</button>
-          </div>
-          <div class="status" id="biliStatus" role="status">未登录 B 站时一般最高 720P；选太高的清晰度会自动降到实际能拿到的档位。Ctrl + Enter 也能直接解析。</div>
-
-          <div class="bili-result" id="biliResult" hidden>
-            <div class="bili-cover"><img id="biliCover" alt="视频封面" referrerpolicy="no-referrer"></div>
-            <div class="bili-meta">
-              <div class="bili-title" id="biliTitle"></div>
-              <div class="bili-tags" id="biliTags"></div>
-              <div class="bili-page" id="biliPageRow" hidden>
-                <label class="field-label" for="biliPage" style="margin-top:0">选择分 P</label>
-                <select class="sel" id="biliPage" style="width:100%"></select>
-              </div>
-              <label class="field-label" for="biliOut" style="margin-top:4px">填进 VRChat 播放器 URL 输入框的地址</label>
-              <div class="bili-copyrow">
-                <input class="inp" id="biliOut" type="text" readonly spellcheck="false" aria-label="VRChat 播放地址">
-                <button class="btn primary" id="biliCopy" type="button">复制</button>
-              </div>
-              <div class="bili-note" id="biliNote"></div>
-            </div>
-          </div>
-
-          <p class="bili-help">在 VRChat 里对准视频播放器 → 打开 URL 输入框 → 粘贴上面这串地址即可。地址固定不变，每次播放时服务端都会重新获取最新视频源，过期了也能继续用；拖进度条、暂停都正常。请只用来播放你有权观看的内容。</p>
-        </section>
-
         <!-- 图片压缩 -->
         <section class="panel" id="image">
           <div class="panel-head">
@@ -233,7 +189,7 @@
             </span>
             <span>好站口袋 · 把好用的网站装进口袋</span>
           </div>
-          <div>纯静态站点，本地工具不上传数据 · B 站转 VRChat 由独立 Worker 解析转发</div>
+          <div>纯静态站点，本地工具全部在浏览器运行、不上传数据</div>
         </div>
       </footer>
     </main>
@@ -243,6 +199,5 @@
   <script src="assets/sites.js"></script>
   <script src="assets/sidebar.js"></script>
   <script src="assets/tools.js"></script>
-  <script src="assets/bili.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 好站口袋 · 工具箱插件：B 站视频 → VRChat 播放器
+/* 好站口袋 · 独立工具页 bili.html：B 站视频 → VRChat 播放器
  * 前端只负责收集链接和展示结果；解析与视频流转发由独立的 bili-vrc Worker 完成（源码在工作区 bili-vrc/）。
  * 部署好 Worker 后若它的地址不是下面的默认值，把 API_BASE 改掉，或在加载本文件前设置 window.HZK_BILI_API。
  */
