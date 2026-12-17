@@ -5,7 +5,16 @@
 (function () {
   var root = document.getElementById('bili');
   if (!root) return;
-  var API_BASE = String(window.HZK_BILI_API || 'https://bili-vrc.yoouu106698.workers.dev').replace(/\/+$/, '');
+  /* Worker 地址候选：账户子域换过之后，新旧地址都先试一遍，哪个能连上用哪个。
+     若换过自定义域名，把地址设到 window.HZK_BILI_API 即可优先使用。 */
+  var API_BASES = [];
+  (function () {
+    var custom = String(window.HZK_BILI_API || '').replace(/\/+$/, '');
+    if (custom) API_BASES.push(custom);
+    API_BASES.push('https://bili-vrc.yoouu106698.workers.dev', 'https://bili-vrc.2550615034.workers.dev');
+  })();
+  var API_BASE = API_BASES[0];
+  var activeBase = '';
 
   function $(id) { return document.getElementById(id); }
   var inp = $('biliIn'), go = $('biliGo'), status = $('biliStatus'), result = $('biliResult');
@@ -41,12 +50,27 @@
     lastRaw = raw;
     go.disabled = true; go.textContent = '解析中…';
     setStatus('正在解析视频信息…');
-    var api = API_BASE + '/api/resolve?url=' + encodeURIComponent(raw) + '&qn=' + qn + '&p=' + (p || 1);
-    fetch(api).then(function (r) {
-      return r.json().catch(function () {
-        throw new Error('解析服务返回了看不懂的内容（HTTP ' + r.status + '）');
+    var query = 'url=' + encodeURIComponent(raw) + '&qn=' + qn + '&p=' + (p || 1);
+    var bases = activeBase
+      ? [activeBase].concat(API_BASES.filter(function (b) { return b !== activeBase; }))
+      : API_BASES.slice();
+    var idx = 0;
+    function tryNext() {
+      if (idx >= bases.length) return Promise.reject(new Error('Failed to fetch'));
+      var base = bases[idx++];
+      return fetch(base + '/api/resolve?' + query).then(function (r) {
+        return r.json().catch(function () {
+          throw new Error('解析服务返回了看不懂的内容（HTTP ' + r.status + '）');
+        });
+      }).then(function (d) {
+        if (d && d.ok) { activeBase = base; API_BASE = base; }
+        return d;
+      }, function (err) {
+        if (/看不懂/.test(String((err && err.message) || ''))) throw err;
+        return tryNext();
       });
-    }).then(function (d) {
+    }
+    tryNext().then(function (d) {
       busy = false; go.disabled = false; go.textContent = '解析';
       if (!d || !d.ok) {
         result.hidden = true;
@@ -60,7 +84,7 @@
       result.hidden = true;
       var msg = (e && e.message) || String(e);
       if (/Failed to fetch|NetworkError|Load failed|NetworkError when attempting/i.test(msg)) {
-        setStatus('连不上解析服务（' + API_BASE + '）。请确认 bili-vrc Worker 已经部署、地址填对，或者稍后再试。', 'err');
+        setStatus('连不上解析服务（试过 ' + API_BASES.join(' 和 ') + '）。请确认 bili-vrc Worker 已经部署、地址填对，或者稍后再试。', 'err');
       } else {
         setStatus('解析失败：' + msg, 'err');
       }
